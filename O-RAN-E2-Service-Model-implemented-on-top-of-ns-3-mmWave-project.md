@@ -74,7 +74,7 @@ SDUs from LTE eNB.
   * Numerator = (Sum of number of symbols across all rows (TTIs) group by cell ID within a given time window)
   * Average Number of PRBs allocated for the UE = (NR/DR)*139 (where 139 is the total number of PRBs available per NR cell, given numerology 2 with 60 kHz SCS)
 * `TB.ErrTotalNbrDl.1`: 
-* `QosFlow.PdcpPduVolumeDL_Filter`: Node-specific PDCP Volume from NR gNB. Refer to RxPacketTrace.txt. For each cell/UE, compute the sum of “tbsize” across rows (PDUs or TTIs) group by cell ID (note that cell ID <> 1) where TTI type (DL/UL) = “DL” and “rv” == 0. Note that each row corresponds to a PDU and a TTI.
+* `QosFlow.PdcpPduVolumeDL_Filter (bytes)`: Node-specific PDCP Volume from NR gNB. Refer to RxPacketTrace.txt. For each cell/UE, compute the sum of “tbsize” across rows (PDUs or TTIs) group by cell ID (note that cell ID <> 1) where TTI type (DL/UL) = “DL” and “rv” == 0. Note that each row corresponds to a PDU and a TTI.
 * `CARR.PDSCHMCSDist.BinZ`: Cell-specific periodic distribution of MCS from NR serving cells. 3GPP format is `CARR.PDSCHMCSDist.BinX.BinY.BinZ.UEID`, but since X = 1 (for SISO) and Y is always 1 we only report `BinZ`. For each cell, fetch MCS values across all UEs group by cell ID from RxPacketTrace.txt, then compute the distribution according to below bins:
   * Bin 1: Values: [0,4]
   * Bin 2: Values: [5,9]
